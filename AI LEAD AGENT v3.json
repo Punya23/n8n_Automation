@@ -1,0 +1,1299 @@
+{
+  "name": "AI LEAD AGENT v3",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "lead_id",
+              "value": "={{ $('Save Lead - RECEIVED2').item.json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "e2",
+              "name": "lead_email",
+              "value": "={{ $('Save Lead - RECEIVED2').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "e3",
+              "name": "lead_name",
+              "value": "={{ $('Save Lead - RECEIVED2').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "e4",
+              "name": "lead_company",
+              "value": "={{ $('Save Lead - RECEIVED2').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "e5",
+              "name": "lead_message",
+              "value": "={{ $('Save Lead - RECEIVED2').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "e6",
+              "name": "intent",
+              "value": "={{ $('Enrichment Agent2').item.json.output.intent }}",
+              "type": "string"
+            },
+            {
+              "id": "e7",
+              "name": "urgency",
+              "value": "={{ $('Enrichment Agent2').item.json.output.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "e8",
+              "name": "pain_points",
+              "value": "={{ JSON.stringify($('Enrichment Agent2').item.json.output.pain_points) }}",
+              "type": "string"
+            },
+            {
+              "id": "e9",
+              "name": "summary",
+              "value": "={{ $('Enrichment Agent2').item.json.output.summary }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "059a9db0-e212-4840-aa0a-35efdeb5bb4c",
+      "name": "Set Enrichment Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1936,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "lead_id",
+              "value": "={{ $('Set Enrichment Context').item.json.lead_id }}",
+              "type": "number"
+            },
+            {
+              "id": "m2",
+              "name": "lead_email",
+              "value": "={{ $('Set Enrichment Context').item.json.lead_email }}",
+              "type": "string"
+            },
+            {
+              "id": "m3",
+              "name": "lead_name",
+              "value": "={{ $('Set Enrichment Context').item.json.lead_name }}",
+              "type": "string"
+            },
+            {
+              "id": "m4",
+              "name": "lead_company",
+              "value": "={{ $('Set Enrichment Context').item.json.lead_company }}",
+              "type": "string"
+            },
+            {
+              "id": "m5",
+              "name": "intent",
+              "value": "={{ $('Set Enrichment Context').item.json.intent }}",
+              "type": "string"
+            },
+            {
+              "id": "m6",
+              "name": "urgency",
+              "value": "={{ $('Set Enrichment Context').item.json.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "m7",
+              "name": "pain_points",
+              "value": "={{ $('Set Enrichment Context').item.json.pain_points }}",
+              "type": "string"
+            },
+            {
+              "id": "m8",
+              "name": "summary",
+              "value": "={{ $('Set Enrichment Context').item.json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "m9",
+              "name": "industry",
+              "value": "={{ $('Research Agent2').item.json.output.industry }}",
+              "type": "string"
+            },
+            {
+              "id": "m10",
+              "name": "company_size",
+              "value": "={{ $('Research Agent2').item.json.output.company_size }}",
+              "type": "string"
+            },
+            {
+              "id": "m11",
+              "name": "business_type",
+              "value": "={{ $('Research Agent2').item.json.output.business_type }}",
+              "type": "string"
+            },
+            {
+              "id": "m12",
+              "name": "company_summary",
+              "value": "={{ $('Research Agent2').item.json.output.company_summary }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "97af4bdd-6c42-4b12-ab2c-240a3bd7c590",
+      "name": "Merge Lead Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2736,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "options": {}
+      },
+      "id": "389ad736-0784-4388-8c50-e7baf4508d73",
+      "name": "Lead Webhook2",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        1552
+      ],
+      "webhookId": "f4b97331-c619-411f-a661-249abe74de6b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a1",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "a2",
+              "leftValue": "={{ $json.body.message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "a3",
+              "leftValue": "={{ $json.body.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e8ffab84-3cce-4c74-ad5a-c6d6f60f4a61",
+      "name": "Validate Required Fields2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        464,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "failed_leads",
+          "mode": "list",
+          "cachedResultName": "failed_leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.body.email || 'unknown' }}",
+            "reason": "VALIDATION_FAILED",
+            "payload": "={{ JSON.stringify($json.body) }}",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3ffaef43-b76c-426d-bc8e-ce4ea6cc55ca",
+      "name": "Log Rejection - Invalid2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        688,
+        1648
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id FROM leads WHERE email = $1 AND message = $2 LIMIT 1",
+        "options": {
+          "queryReplacement": "={{ [$json.body.email, $json.body.message] }}"
+        }
+      },
+      "id": "6d89f9bc-04db-4742-a21b-059957e9db4d",
+      "name": "Check Exact Duplicate2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        688,
+        1456
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "dup1",
+              "leftValue": "={{ $json.id !== undefined && $json.id !== null }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4e93f5c3-f0d4-49c3-b5af-98950764ac7b",
+      "name": "Is Exact Duplicate?2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        912,
+        1456
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "failed_leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Lead Webhook2').item.json.body.email }}",
+            "reason": "EXACT_DUPLICATE",
+            "payload": "={{ JSON.stringify($('Lead Webhook2').item.json.body) }}",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c3999229-5510-4550-a912-6c8d6f612983",
+      "name": "Log Rejection - Exact Duplicate2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1136,
+        1360
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Lead Webhook2').item.json.body.email }}",
+            "name": "={{ $('Lead Webhook2').item.json.body.name }}",
+            "message": "={{ $('Lead Webhook2').item.json.body.message }}",
+            "company": "={{ $('Lead Webhook2').item.json.body.company || '' }}",
+            "status": "RECEIVED",
+            "checkpoint": "RECEIVED",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "checkpoint",
+              "displayName": "checkpoint",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "outputColumns": [
+            "id",
+            "email",
+            "name",
+            "message",
+            "company"
+          ]
+        }
+      },
+      "id": "507879aa-a405-4a36-8141-94069385d0ca",
+      "name": "Save Lead - RECEIVED2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1136,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this lead message:\n\"{{ $input.first().json.message }}\"\n\nExtract:\n1. Intent (buy, explore, support, other)\n2. Urgency (low, medium, high, critical)\n3. Pain Points (array of strings)\n4. Summary (one sentence)",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a lead enrichment AI. Extract structured data from lead messages. Return ONLY a raw JSON object. No markdown, no code blocks, no backticks, no explanation. Just the JSON object itself.",
+          "maxIterations": 3
+        }
+      },
+      "id": "46364102-3fbc-409c-a400-b78ba296c31f",
+      "name": "Enrichment Agent2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1360,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"buy\", \"explore\", \"support\", \"other\"]\n    },\n    \"urgency\": {\n      \"type\": \"string\",\n      \"enum\": [\"low\", \"medium\", \"high\", \"critical\"]\n    },\n    \"pain_points\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"summary\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\"intent\", \"urgency\", \"pain_points\", \"summary\"]\n}"
+      },
+      "id": "e375d31d-cd36-4e7a-9769-ea2c9b89c97a",
+      "name": "Enrichment Schema2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1504,
+        1904
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET intent = $1, urgency = $2, pain_points = $3, summary = $4, checkpoint = 'ENRICHMENT_COMPLETE' WHERE id = $5",
+        "options": {
+          "queryReplacement": "={{ [$json.output.intent, $json.output.urgency, JSON.stringify($json.output.pain_points), $json.output.summary, $input.first().json.output.lead_id || $('Save Lead - RECEIVED2').item.json.id] }}"
+        }
+      },
+      "id": "e8a58734-b502-4894-845b-f6761e99de63",
+      "name": "Update Lead - ENRICHMENT_COMPLETE2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1712,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Research the company: {{ $input.first().json.lead_company }}\nEmail domain: {{ $input.first().json.lead_email.split('@')[1] }}\n\nDetermine:\n1. Industry\n2. Company Size (startup, small, medium, enterprise)\n3. Business Type (B2B, B2C, B2B2C)\n4. Company Summary",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a company research AI. Use the SerpAPI search tool to find information about companies. If search returns no results or limited data, make a reasonable inference based on the company name and email domain. Always return ONLY a raw JSON object with industry, company_size, business_type, and company_summary fields. No markdown, no backticks.",
+          "maxIterations": 5
+        }
+      },
+      "id": "de316490-d685-4b85-b68b-851f2f63bfc3",
+      "name": "Research Agent2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2160,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"industry\": {\n      \"type\": \"string\"\n    },\n    \"company_size\": {\n      \"type\": \"string\",\n      \"enum\": [\"startup\", \"small\", \"medium\", \"enterprise\"]\n    },\n    \"business_type\": {\n      \"type\": \"string\",\n      \"enum\": [\"B2B\", \"B2C\", \"B2B2C\"]\n    },\n    \"company_summary\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\"industry\", \"company_size\", \"business_type\", \"company_summary\"]\n}"
+      },
+      "id": "a771857b-4fc2-4eff-a8f4-a5c4ebcdc1f5",
+      "name": "Research Schema2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2352,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://serpapi.com/search?q={{ $fromAI('query', 'Company name or domain to research') }}&engine=google&num=5&api_key=1bff19d48060550ced45ef9dd481396d5fcfee0070b0404a1458a69b6f9b3d61",
+        "options": {}
+      },
+      "id": "f38a7bad-12c8-4317-924f-be851636c6f3",
+      "name": "SerpAPI Search2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        2160,
+        1824
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET industry = $1, company_size = $2, business_type = $3, company_summary = $4, checkpoint = 'RESEARCH_COMPLETE' WHERE id = $5",
+        "options": {
+          "queryReplacement": "={{ [$json.output.industry, $json.output.company_size, $json.output.business_type, $json.output.company_summary, $('Set Enrichment Context').item.json.lead_id] }}"
+        }
+      },
+      "id": "2d382e70-b21a-46ab-88d3-254085d32883",
+      "name": "Update Lead - RESEARCH_COMPLETE2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2512,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Categorize this lead:\n\nIntent: {{ $input.first().json.intent }}\nUrgency: {{ $input.first().json.urgency }}\nIndustry: {{ $input.first().json.industry }}\nCompany Size: {{ $input.first().json.company_size }}\nPain Points: {{ $input.first().json.pain_points }}\n\nAssign:\n1. Category (hot, warm, cold, nurture)\n2. Priority (P0, P1, P2, P3)\n3. Recommended Action (immediate_call, schedule_demo, send_resources, add_to_nurture)",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a lead categorization AI. Hot = high urgency + buy intent. Warm = medium urgency or explore intent. Cold = low urgency. Nurture = support or other intent. Return ONLY a raw JSON object. No markdown, no code blocks, no backticks, no explanation.",
+          "maxIterations": 3
+        }
+      },
+      "id": "32343009-c774-4c5f-9ce9-f03499294c46",
+      "name": "Categorization Agent2",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2960,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\"hot\", \"warm\", \"cold\", \"nurture\"]\n    },\n    \"priority\": {\n      \"type\": \"string\",\n      \"enum\": [\"P0\", \"P1\", \"P2\", \"P3\"]\n    },\n    \"recommended_action\": {\n      \"type\": \"string\",\n      \"enum\": [\"immediate_call\", \"schedule_demo\", \"send_resources\", \"add_to_nurture\"]\n    }\n  },\n  \"required\": [\"category\", \"priority\", \"recommended_action\"]\n}"
+      },
+      "id": "fea9a7c2-9a3f-4578-8c7d-fd401d18e99a",
+      "name": "Categorization Schema2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3104,
+        1776
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET category = $1, priority = $2, recommended_action = $3, checkpoint = 'CATEGORIZATION_COMPLETE' WHERE id = $4",
+        "options": {
+          "queryReplacement": "={{ [$json.output.category, $json.output.priority, $json.output.recommended_action, $('Merge Lead Context').item.json.lead_id] }}"
+        }
+      },
+      "id": "3145d89c-a4de-47db-8777-2531d3d9da1b",
+      "name": "Update Lead - CATEGORIZATION_COMPLETE2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3312,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Merge Lead Context').first().json;  // .first() not .item\n\nconst category = ctx.category || 'cold';\nconst urgency = ctx.urgency || 'low';\nconst companySize = ctx.company_size || 'startup';\n\nlet score = 0;\n\nif (category === 'hot') score += 40;\nelse if (category === 'warm') score += 25;\nelse if (category === 'cold') score += 10;\n\nif (urgency === 'critical') score += 30;\nelse if (urgency === 'high') score += 20;\nelse if (urgency === 'medium') score += 10;\n\nif (companySize === 'enterprise') score += 30;\nelse if (companySize === 'medium') score += 20;\nelse if (companySize === 'small') score += 10;\n\nreturn [{ json: {\n  lead_score: score,\n  lead_id: ctx.lead_id,\n  lead_name: ctx.lead_name,\n  lead_email: ctx.lead_email,\n  lead_company: ctx.lead_company,\n  summary: ctx.summary,\n  urgency: urgency,\n  industry: ctx.industry,\n  category: category,\n  priority: ctx.priority || 'P3',\n  recommended_action: ctx.recommended_action || 'add_to_nurture'\n}}];"
+      },
+      "id": "3ec66d12-0af4-43f5-957d-2badb917294a",
+      "name": "Calculate Lead Score2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3536,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET lead_score = $1, checkpoint = 'SCORED' WHERE id = $2",
+        "options": {
+          "queryReplacement": "={{ [$json.lead_score, $json.lead_id] }}"
+        }
+      },
+      "id": "e7f2617e-709c-443a-ba77-d9b8da65027e",
+      "name": "Update Lead - SCORED2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3760,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "score-route",
+              "leftValue": "={{ $('Calculate Lead Score2').item.json.lead_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f05c79-74ba-4882-9525-868cdcb6bf63",
+      "name": "Route by Score2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3984,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales-hot-leads"
+        },
+        "text": "=🔥 HIGH PRIORITY LEAD (Score: {{ $('Calculate Lead Score2').item.json.lead_score }})\n\nName: {{ $('Calculate Lead Score2').item.json.lead_name }}\nCompany: {{ $('Calculate Lead Score2').item.json.lead_company }}\nEmail: {{ $('Calculate Lead Score2').item.json.lead_email }}\n\nCategory: {{ $('Calculate Lead Score2').item.json.category }}\nPriority: {{ $('Calculate Lead Score2').item.json.priority }}\nUrgency: {{ $('Calculate Lead Score2').item.json.urgency }}\nIndustry: {{ $('Calculate Lead Score2').item.json.industry }}\n\nSummary: {{ $('Calculate Lead Score2').item.json.summary }}\n\nRecommended Action: {{ $('Calculate Lead Score2').item.json.recommended_action }}",
+        "otherOptions": {}
+      },
+      "id": "7e985517-6f92-4181-ab0a-47e8df81c155",
+      "name": "Notify Sales - High Priority2",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        4208,
+        1456
+      ],
+      "webhookId": "2c831dca-10b2-4102-84ed-f14420ce0ecc",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "imMLuA9tPLOCA43i",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales-leads"
+        },
+        "text": "=📋 New Lead: {{ $('Calculate Lead Score2').item.json.lead_name }} from {{ $('Calculate Lead Score2').item.json.lead_company }} (Score: {{ $('Calculate Lead Score2').item.json.lead_score }})\n\nCategory: {{ $('Calculate Lead Score2').item.json.category }} | Priority: {{ $('Calculate Lead Score2').item.json.priority }}\nAction: {{ $('Calculate Lead Score2').item.json.recommended_action }}\nEmail: {{ $('Calculate Lead Score2').item.json.lead_email }}",
+        "otherOptions": {}
+      },
+      "id": "d8a49646-d3ba-49b0-93f8-eae281b0bce0",
+      "name": "Notify Sales - Standard2",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        4208,
+        1648
+      ],
+      "webhookId": "593d628b-3291-440b-a07b-c54089d5cb0a",
+      "alwaysOutputData": false,
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "imMLuA9tPLOCA43i",
+          "name": "Slack OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE leads SET status = 'COMPLETED', checkpoint = 'ROUTED', completed_at = $1 WHERE id = $2",
+        "options": {
+          "queryReplacement": "={{ [$now.toISO(), $('Calculate Lead Score2').item.json.lead_id] }}"
+        }
+      },
+      "id": "75295753-cafe-4671-aca6-577198f37584",
+      "name": "Update Lead - COMPLETED2",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        4432,
+        1552
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "ZN708QrIgIMhfAts",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "a8a8a1f6-68f2-4b5e-80c9-67c4d90ae4fa",
+      "name": "OpenAI GPT-4o Mini1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1216,
+        1904
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "zGVIiYwZnjW20nr9",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Lead Webhook2": [
+      {
+        "json": {
+          "headers": {
+            "host": "punyasurana.app.n8n.cloud",
+            "user-agent": "curl/8.7.1",
+            "content-length": "290",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "150.107.26.113",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "IN",
+            "cf-ray": "a05e957619ff3ac9-BOM",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "150.107.26.113, 172.69.179.32",
+            "x-forwarded-host": "punyasurana.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-28-854bc9cc5d-wnfl8",
+            "x-is-trusted": "yes",
+            "x-real-ip": "150.107.26.113"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "Omar Hassan",
+            "email": "omar@buildnest.io",
+            "company": "BuildNest",
+            "message": "We are a growing construction tech startup with 35 people. We are exploring workflow automation for our project management process. No urgency but happy to jump on a call next month if there is a good fit."
+          },
+          "webhookUrl": "https://punyasurana.app.n8n.cloud/webhook/lead-intake",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Set Enrichment Context": {
+      "main": [
+        [
+          {
+            "node": "Research Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Lead Context": {
+      "main": [
+        [
+          {
+            "node": "Categorization Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Validate Required Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Required Fields2": {
+      "main": [
+        [
+          {
+            "node": "Check Exact Duplicate2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Rejection - Invalid2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Exact Duplicate2": {
+      "main": [
+        [
+          {
+            "node": "Is Exact Duplicate?2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Exact Duplicate?2": {
+      "main": [
+        [
+          {
+            "node": "Log Rejection - Exact Duplicate2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Lead - RECEIVED2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Lead - RECEIVED2": {
+      "main": [
+        [
+          {
+            "node": "Enrichment Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrichment Agent2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - ENRICHMENT_COMPLETE2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrichment Schema2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Enrichment Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead - ENRICHMENT_COMPLETE2": {
+      "main": [
+        [
+          {
+            "node": "Set Enrichment Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Agent2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - RESEARCH_COMPLETE2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Schema2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Research Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI Search2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Research Agent2",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead - RESEARCH_COMPLETE2": {
+      "main": [
+        [
+          {
+            "node": "Merge Lead Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorization Agent2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - CATEGORIZATION_COMPLETE2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorization Schema2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Categorization Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead - CATEGORIZATION_COMPLETE2": {
+      "main": [
+        [
+          {
+            "node": "Calculate Lead Score2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Lead Score2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - SCORED2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead - SCORED2": {
+      "main": [
+        [
+          {
+            "node": "Route by Score2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Score2": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales - High Priority2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Sales - Standard2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Sales - High Priority2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - COMPLETED2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Sales - Standard2": {
+      "main": [
+        [
+          {
+            "node": "Update Lead - COMPLETED2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4o Mini1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Enrichment Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Research Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Categorization Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "222c3e50-7edf-46a4-b829-1cbba0ba3a31",
+  "meta": {
+    "instanceId": "13a0dbbb8c7dc1fa566e731c299ac246f89eb1e51dc98d9699c9e06fc973f84a"
+  },
+  "id": "gxZofXJWxnF5UYsF",
+  "tags": []
+}
